@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Broz Association - Login</title>
+  
+  <!-- PWA Meta Tags for Mobile -->
+  <meta name="theme-color" content="#667eea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      line-height: 1.6;
+    }
+    
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      margin: 20px;
+    }
+    
+    .logo {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    
+    .logo-icon {
+      font-size: 48px;
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+    
+    h1 {
+      text-align: center;
+      color: #2d3748;
+      margin-bottom: 5px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: #718096;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #4a5568;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #f7fafc;
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    #message {
+      text-align: center;
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+    
+    .message-success {
+      background: #f0fff4;
+      color: #2f855a;
+      border: 1px solid #9ae6b4;
+      display: block;
+    }
+    
+    .message-error {
+      background: #fed7d7;
+      color: #c53030;
+      border: 1px solid #feb2b2;
+      display: block;
+    }
+    
+    .links {
+      text-align: center;
+      margin-top: 25px;
+    }
+    
+    .links a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 14px;
+      display: block;
+      margin: 8px 0;
+      transition: color 0.3s ease;
+    }
+    
+    .links a:hover {
+      color: #5a67d8;
+      text-decoration: underline;
+    }
+    
+    .admin-note {
+      text-align: center;
+      font-size: 12px;
+      color: #a0aec0;
+      margin-top: 20px;
+      padding: 10px;
+      background: #f7fafc;
+      border-radius: 6px;
+    }
+    
+    .loading {
+      display: none;
+      text-align: center;
+      margin: 10px 0;
+    }
+    
+    .loading-spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Mobile Optimizations */
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      
+      .container {
+        padding: 25px 20px;
+        margin: 10px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+      
+      input {
+        padding: 12px;
+      }
+      
+      .btn {
+        padding: 12px;
+      }
+    }
+    
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: linear-gradient(135deg, #4c51bf 0%, #6b46c1 100%);
+      }
+      
+      .container {
+        background: #2d3748;
+        color: #e2e8f0;
+      }
+      
+      h1 {
+        color: #e2e8f0;
+      }
+      
+      input {
+        background: #4a5568;
+        border-color: #718096;
+        color: #e2e8f0;
+      }
+      
+      input:focus {
+        background: #2d3748;
+      }
+      
+      input::placeholder {
+        color: #a0aec0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <div class="logo-icon">🤝</div>
+      <h1>Broz Association</h1>
+      <p class="subtitle">Member Management System</p>
+    </div>
+    
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="Enter your email" 
+          required 
+          autocomplete="email"
+        />
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          placeholder="Enter your password" 
+          required 
+          autocomplete="current-password"
+        />
+      </div>
+      
+      <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <p style="margin-top: 10px; color: #667eea;">Signing in...</p>
+      </div>
+      
+      <button type="submit" class="btn" id="login-btn">
+        Sign In
+      </button>
+    </form>
+
+    <div id="message"></div>
+
+    <div class="links">
+      <a href="signup.html">📧 Join via Invitation</a>
+      <a href="javascript:void(0)" onclick="showForgotPassword()">🔒 Forgot Password?</a>
+    </div>
+    
+    <div class="admin-note">
+      <strong>Admin Access:</strong> Use your admin credentials to access the management dashboard.
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import { getDatabase, ref, get } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCjPqz6Slo_ToTBX1o25awoMJ7eVkS6qlk",
+      authDomain: "broz-association-771f3.firebaseapp.com",
+      databaseURL: "https://broz-association-771f3-default-rtdb.firebaseio.com",
+      projectId: "broz-association-771f3",
+      storageBucket: "broz-association-771f3.firebasestorage.app",
+      messagingSenderId: "530795522854",
+      appId: "1:530795522854:web:10fe6740ed53c403e9efe7"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    // DOM elements
+    const loginForm = document.getElementById('login-form');
+    const messageDiv = document.getElementById('message');
+    const loadingDiv = document.getElementById('loading');
+    const loginBtn = document.getElementById('login-btn');
+
+    // Show message function
+    function showMessage(text, type) {
+      messageDiv.textContent = text;
+      messageDiv.className = type === 'success' ? 'message-success' : 'message-error';
+      messageDiv.style.display = 'block';
+      
+      // Auto-hide success messages after 3 seconds
+      if (type === 'success') {
+        setTimeout(() => {
+          messageDiv.style.display = 'none';
+        }, 3000);
+      }
+    }
+
+    // Show/hide loading
+    function setLoading(loading) {
+      if (loading) {
+        loadingDiv.style.display = 'block';
+        loginBtn.style.display = 'none';
+      } else {
+        loadingDiv.style.display = 'none';
+        loginBtn.style.display = 'block';
+      }
+    }
+
+    // Login form handler
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      
+      // Basic validation
+      if (!email || !password) {
+        showMessage('Please fill in all fields', 'error');
+        return;
+      }
+      
+      if (!email.includes('@')) {
+        showMessage('Please enter a valid email address', 'error');
+        return;
+      }
+
+      setLoading(true);
+      showMessage('', 'success'); // Clear previous messages
+
+      try {
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+        
+        // Check user role and redirect accordingly
+        const userRef = ref(db, 'users/' + user.uid);
+        const snapshot = await get(userRef);
+        
+        let redirectUrl = 'member-dashboard.html'; // Default for members
+        
+        if (snapshot.exists()) {
+          const userData = snapshot.val();
+          const role = userData.role || 'member';
+          
+          // Admin roles go to admin dashboard
+          if (role === 'admin' || role === 'chairman' || role === 'secretary') {
+            redirectUrl = 'dashboard.html';
+          }
+        }
+        
+        showMessage('✅ Login successful! Redirecting...', 'success');
+        
+        // Redirect after short delay
+        setTimeout(() => {
+          window.location.href = redirectUrl;
+        }, 1500);
+        
+      } catch (error) {
+        setLoading(false);
+        
+        // User-friendly error messages
+        switch (error.code) {
+          case 'auth/invalid-email':
+            showMessage('❌ Please enter a valid email address', 'error');
+            break;
+          case 'auth/user-not-found':
+            showMessage('❌ No account found with this email', 'error');
+            break;
+          case 'auth/wrong-password':
+            showMessage('❌ Incorrect password. Please try again', 'error');
+            break;
+          case 'auth/too-many-requests':
+            showMessage('❌ Too many failed attempts. Please try again later', 'error');
+            break;
+          case 'auth/network-request-failed':
+            showMessage('❌ Network error. Please check your internet connection', 'error');
+            break;
+          default:
+            showMessage(`❌ Login failed: ${error.message}`, 'error');
+        }
+        
+        console.error('Login error:', error);
+      }
+    });
+
+    // Forgot password function
+    window.showForgotPassword = function() {
+      const email = prompt('Please enter your email address to reset your password:');
+      
+      if (email && email.includes('@')) {
+        sendPasswordResetEmail(auth, email)
+          .then(() => {
+            showMessage('📧 Password reset email sent! Check your inbox.', 'success');
+          })
+          .catch((error) => {
+            showMessage(`❌ Error sending reset email: ${error.message}`, 'error');
+          });
+      } else if (email) {
+        showMessage('❌ Please enter a valid email address', 'error');
+      }
+    };
+
+    // Auto-focus email field on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('email').focus();
+    });
+
+    // Enter key support
+    document.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        loginForm.dispatchEvent(new Event('submit'));
+      }
+    });
+
+    // Check if user is already logged in
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        // User is already logged in, redirect to appropriate dashboard
+        const userRef = ref(db, 'users/' + user.uid);
+        get(userRef).then((snapshot) => {
+          let redirectUrl = 'member-dashboard.html';
+          
+          if (snapshot.exists()) {
+            const userData = snapshot.val();
+            const role = userData.role || 'member';
+            
+            if (role === 'admin' || role === 'chairman' || role === 'secretary') {
+              redirectUrl = 'dashboard.html';
+            }
+          }
+          
+          window.location.href = redirectUrl;
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Join - Broz Association</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: linear-gradient(135deg, #1976D2 0%, #0D47A1 100%); 
+      margin: 0; 
+      padding: 20px; 
+      min-height: 100vh; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+    }
+    
+    .container { 
+      background: white; 
+      padding: 30px; 
+      border-radius: 10px; 
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
+      width: 100%; 
+      max-width: 600px;
+    }
+    
+    .logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .logo h1 {
+      font-size: 28px;
+      color: #1976D2;
+      margin-bottom: 5px;
+    }
+    
+    .logo p {
+      color: #666;
+      font-size: 14px;
+    }
+    
+    h2 {
+      text-align: center; 
+      color: #333; 
+      margin-bottom: 25px;
+    }
+    
+    .form-section { 
+      margin: 20px 0; 
+      padding: 20px; 
+      border: 1px solid #ddd; 
+      border-radius: 5px; 
+      background: #f9f9f9; 
+    }
+    
+    .form-section h3 {
+      margin-top: 0; 
+      color: #1976D2; 
+      margin-bottom: 15px;
+    }
+    
+    input, select, textarea { 
+      width: 100%; 
+      padding: 12px; 
+      margin: 8px 0; 
+      border: 1px solid #ddd; 
+      border-radius: 5px; 
+      box-sizing: border-box; 
+      font-size: 16px;
+    }
+    
+    button { 
+      width: 100%; 
+      padding: 14px; 
+      background: #1976D2; 
+      color: white; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-size: 16px; 
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    
+    button:hover { 
+      background: #1565C0; 
+    }
+    
+    #message { 
+      text-align: center; 
+      margin: 15px 0; 
+      padding: 12px; 
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    
+    .success { 
+      background: #d4edda; 
+      color: #155724; 
+      border: 1px solid #c3e6cb; 
+    }
+    
+    .error { 
+      background: #f8d7da; 
+      color: #721c24; 
+      border: 1px solid #f5c6cb; 
+    }
+    
+    a { 
+      color: #1976D2; 
+      text-decoration: none; 
+    }
+    
+    a:hover { 
+      text-decoration: underline; 
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <h1>Broz Association Uganda</h1>
+      <p>Family • Unity • Progress</p>
+    </div>
+    
+    <h2>Apply to Join Broz Association</h2>
+    
+    <form id="signup-form">
+      <!-- Member Personal Information -->
+      <div class="form-section">
+        <h3>👤 Your Personal Information</h3>
+        <div class="form-row">
+          <div>
+            <input type="text" id="fullName" placeholder="Full Name *" required />
+          </div>
+          <div>
+            <input type="email" id="email" placeholder="Email Address *" required />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div>
+            <input type="tel" id="phone" placeholder="Phone Number *" required />
+          </div>
+          <div>
+            <input type="text" id="idNumber" placeholder="National ID Number" />
+          </div>
+        </div>
+        
+        <h4 style="margin: 15px 0 5px 0;">Physical Address</h4>
+        <div class="form-row">
+          <div>
+            <input type="text" id="street" placeholder="Street Address *" required />
+          </div>
+          <div>
+            <input type="text" id="city" placeholder="City/Town *" required />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div>
+            <input type="text" id="district" placeholder="District *" required />
+          </div>
+          <div>
+            <input type="text" id="village" placeholder="Village/Parish" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Next of Kin Information -->
+      <div class="form-section">
+        <h3>👥 Next of Kin Information</h3>
+        <div class="form-row">
+          <div>
+            <input type="text" id="kinName" placeholder="Next of Kin Full Name *" required />
+          </div>
+          <div>
+            <input type="text" id="kinRelationship" placeholder="Relationship *" required />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div>
+            <input type="tel" id="kinPhone" placeholder="Next of Kin Phone Number *" required />
+          </div>
+          <div>
+            <input type="email" id="kinEmail" placeholder="Next of Kin Email" />
+          </div>
+        </div>
+        
+        <h4 style="margin: 15px 0 5px 0;">Next of Kin Physical Address</h4>
+        <div class="form-row">
+          <div>
+            <input type="text" id="kinStreet" placeholder="Street Address" />
+          </div>
+          <div>
+            <input type="text" id="kinCity" placeholder="City/Town" />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div>
+            <input type="text" id="kinDistrict" placeholder="District" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Information -->
+      <div class="form-section">
+        <h3>🔐 Account Information</h3>
+        <div class="form-row">
+          <div>
+            <input type="password" id="password" placeholder="Password *" required />
+          </div>
+          <div>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password *" required />
+          </div>
+        </div>
+        
+        <select id="role" required>
+          <option value="">Select Your Role *</option>
+          <option value="member">Member</option>
+          <option value="chairman">Chairman</option>
+          <option value="secretary">Secretary</option>
+        </select>
+        
+        <p style="font-size: 12px; color: #666; margin-top: 10px;">
+          * Chairman and Secretary roles require approval from existing leadership
+        </p>
+      </div>
+
+      <button type="submit">Submit Application</button>
+    </form>
+
+    <div id="message"></div>
+    
+    <p style="text-align: center; margin-top: 20px;">
+      <a href="index.html">Already have an account? Login here</a>
+    </p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getAuth, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import { getDatabase, ref, push } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCjPqz6Slo_ToTBX1o25awoMJ7eVkS6qlk",
+      authDomain: "broz-association-771f3.firebaseapp.com",
+      databaseURL: "https://broz-association-771f3-default-rtdb.firebaseio.com",
+      projectId: "broz-association-771f3",
+      storageBucket: "broz-association-771f3.firebasestorage.app",
+      messagingSenderId: "530795522854",
+      appId: "1:530795522854:web:10fe6740ed53c403e9efe7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const form = document.getElementById('signup-form');
+    const messageDiv = document.getElementById('message');
+
+    // Email notification placeholder function
+    async function sendAdminNotification(newMemberData) {
+      console.log('📧 New member signup notification:', newMemberData);
+      // This would be implemented with EmailJS, SendGrid, or Firebase Cloud Functions
+      // For now, it just logs to console
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Get form values
+      const fullName = form.fullName.value;
+      const email = form.email.value;
+      const phone = form.phone.value;
+      const idNumber = form.idNumber.value;
+      const street = form.street.value;
+      const city = form.city.value;
+      const district = form.district.value;
+      const village = form.village.value;
+      
+      const kinName = form.kinName.value;
+      const kinRelationship = form.kinRelationship.value;
+      const kinPhone = form.kinPhone.value;
+      const kinEmail = form.kinEmail.value;
+      const kinStreet = form.kinStreet.value;
+      const kinCity = form.kinCity.value;
+      const kinDistrict = form.kinDistrict.value;
+      
+      const password = form.password.value;
+      const confirmPassword = form.confirmPassword.value;
+      const role = form.role.value;
+
+      // Validation
+      if (password !== confirmPassword) {
+        showMessage('Passwords do not match!', 'error');
+        return;
+      }
+
+      if (!role) {
+        showMessage('Please select a role', 'error');
+        return;
+      }
+
+      messageDiv.innerHTML = 'Submitting application...';
+
+      try {
+        // Create user account
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        // Save member data to pending approval
+        await push(ref(db, 'pending-users'), {
+          // Member personal information
+          uid: user.uid,
+          fullName: fullName,
+          email: email,
+          phone: phone,
+          idNumber: idNumber,
+          address: {
+            street: street,
+            city: city,
+            district: district,
+            village: village
+          },
+          
+          // Next of kin information
+          nextOfKin: {
+            name: kinName,
+            relationship: kinRelationship,
+            phone: kinPhone,
+            email: kinEmail,
+            address: {
+              street: kinStreet,
+              city: kinCity,
+              district: kinDistrict
+            }
+          },
+          
+          // Account information
+          role: role,
+          status: 'pending',
+          appliedAt: new Date().toISOString(),
+          appliedDate: new Date().toLocaleDateString()
+        });
+
+        // Send email notification (placeholder)
+        await sendAdminNotification({
+          name: fullName,
+          email: email,
+          phone: phone,
+          role: role,
+          timestamp: new Date().toLocaleString()
+        });
+
+        showMessage('✅ Application submitted successfully! Awaiting admin approval. You will receive an email once approved.', 'success');
+        form.reset();
+        
+      } catch (error) {
+        showMessage('❌ Error: ' + error.message, 'error');
+      }
+    });
+
+    function showMessage(text, type) {
+      messageDiv.innerHTML = text;
+      messageDiv.className = type;
+    }
+  </script>
+</body>
+</html>
